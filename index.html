@@ -90,6 +90,11 @@ nav ul a.pill{color:#fff;padding:8px 16px;font-size:13px}
   .c1{left:4%;top:38%}.c2{right:4%;top:20%}.c3{right:6%;top:55%;bottom:auto}.c4{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* Apparition des cartes au défilement (seulement si le JavaScript tourne) */
+.js .card.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1), border-color .25s}
+.js .card.reveal.in{opacity:1;transform:none}
+.js .card.reveal.in:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.js .card.reveal{opacity:1;transform:none}}
 
 /* about */
 .about{padding-block:100px;background:linear-gradient(var(--ink),var(--ink-2))}
@@ -180,7 +185,7 @@ nav ul a.pill{color:#fff;padding:8px 16px;font-size:13px}
 .flogo{display:inline-flex;align-items:center;gap:10px}
 .flogo img{width:30px;height:30px;border-radius:7px;background:#fff;object-fit:contain;padding:2px}
 .visual.phones{aspect-ratio:auto;display:block;padding:26px 0 18px;background:radial-gradient(70% 90% at 50% 110%, #1a3a8a66, transparent), radial-gradient(80% 90% at 50% 100%, #3a0906, #0d0606)}
-.strip{display:flex;gap:18px;overflow-x:auto;padding:0 24px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.strip{display:flex;gap:18px;overflow-x:auto;width:100%;max-width:100%;box-sizing:border-box;padding:0 24px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
 .strip figure{margin:0;flex:0 0 auto;width:clamp(150px,18vw,200px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;align-items:center}
 .strip.desk figure{width:clamp(260px,42vw,460px)}
 .strip.desk img{border-radius:10px;border:1px solid var(--line)}
@@ -584,6 +589,52 @@ document.querySelectorAll('.filters button').forEach(b=>{
     document.querySelectorAll('.card').forEach(c=>{ c.hidden = f!=='all' && !c.dataset.cat.split(' ').includes(f); });
   });
 });
+document.documentElement.classList.add('js');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 1. Les cartes apparaissent en glissant quand on descend dans la page.
+const cards = document.querySelectorAll('.card');
+const revealer = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('in'); revealer.unobserve(e.target); }
+}), { threshold: 0.12 });
+cards.forEach((c) => { c.classList.add('reveal'); revealer.observe(c); });
+
+// 2. Les bandes de captures défilent seules, lentement ; elles s'arrêtent dès qu'on les touche ou les survole.
+if (!calm) document.querySelectorAll('.strip').forEach((strip) => {
+  let visible = false, pausedUntil = 0, pos = strip.scrollLeft, last = 0;
+  const pause = (ms) => { pausedUntil = performance.now() + ms; strip.style.scrollSnapType = ''; };
+  ['pointerenter', 'pointerdown', 'touchstart', 'wheel', 'focusin'].forEach((ev) => strip.addEventListener(ev, () => pause(1e9), { passive: true }));
+  ['pointerleave', 'touchend', 'focusout'].forEach((ev) => strip.addEventListener(ev, () => pause(2500), { passive: true }));
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(strip);
+  const step = (t) => {
+    const dt = last ? Math.min(t - last, 50) : 16; last = t;
+    const max = strip.scrollWidth - strip.clientWidth;
+    if (visible && max > 0 && t > pausedUntil) {
+      strip.style.scrollSnapType = 'none';
+      if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft; // l'utilisateur a fait défiler
+      pos += dt * 0.03;
+      if (pos >= max) { pos = max; pause(2500); setTimeout(() => { strip.scrollTo({ left: 0, behavior: 'smooth' }); pos = 0; }, 1800); }
+      strip.scrollLeft = pos;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});
+
+// 3. Les pubs démarrent sans le son quand elles sont à l'écran, et s'arrêtent quand on les quitte.
+// On observe le cadre de la vidéo (la vidéo elle-même dépasse de son cadre, qui la recadre).
+const player = new IntersectionObserver((entries) => entries.forEach((e) => {
+  const v = e.target.querySelector('video');
+  if (e.isIntersecting && !v.dataset.userPaused) { v.muted = true; v.play().catch(() => {}); }
+  else if (!e.isIntersecting && !v.paused) { v.dataset.auto = '1'; v.pause(); }
+}), { threshold: 0.6 });
+document.querySelectorAll('.media video').forEach((v) => {
+  v.muted = true; v.loop = true; v.setAttribute('playsinline', '');
+  v.addEventListener('pause', () => { if (!v.dataset.auto && document.visibilityState === 'visible') v.dataset.userPaused = '1'; delete v.dataset.auto; });
+  v.addEventListener('play', () => { delete v.dataset.userPaused; });
+  if (!calm) player.observe(v.parentElement);
+});
+
 document.querySelectorAll('[data-copy]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const el=document.getElementById(btn.dataset.copy);
