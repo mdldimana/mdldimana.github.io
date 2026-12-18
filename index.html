@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Merlin Dimana, fondateur de MdlSoft à Kinshasa : applications web, logiciels de gestion, pubs vidéo et produits numériques.">
+<meta name="description" content="Merlin Dimana, fondateur de MdlSoft à Kinshasa : applications web, logiciels de gestion et pubs vidéo.">
 <meta property="og:title" content="Merlin Dimana · MdlSoft">
-<meta property="og:description" content="Applications web, logiciels de gestion, pubs vidéo et produits numériques, à Kinshasa.">
+<meta property="og:description" content="Applications web, logiciels de gestion et pubs vidéo, à Kinshasa.">
 <meta property="og:image" content="https://mdldimana.github.io/merlin.jpg">
 <link rel="icon" href="mdlsoft-logo.jpg">
 <title>Merlin Dimana</title>
@@ -109,7 +109,7 @@ nav ul a.pill{color:#fff;padding:8px 16px;font-size:13px}
 .skill em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bar{grid-column:1/-1;height:8px;border-radius:999px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--red-deep),var(--red),var(--orange))}
-.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px;border-top:1px solid var(--line)}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--line)}
 .stats div{padding:26px 10px 0;display:flex;flex-direction:column;gap:4px;text-align:center}
 .stats b{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,64px);color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
 @media (max-width:860px){.about .wrap{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:20px}}
@@ -219,6 +219,12 @@ nav ul a.pill{color:#fff;padding:8px 16px;font-size:13px}
 .b1{background:#F6D35B;color:#2A1A12}.b1 .paw{font-size:40px;line-height:1;align-self:center}
 .b2{background:#2F6B3A;color:#F6EEEA}
 
+.strip.vert{justify-content:safe center;padding-top:4px}
+.strip.vert figure{width:clamp(170px,21vw,230px)}
+.strip.vert video{aspect-ratio:9/16;height:auto;object-fit:contain;border-radius:18px}
+.strip.vert figcaption{display:flex;flex-direction:column;gap:2px}
+.strip.vert figcaption b{font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:0;color:var(--cream)}
+
 /* process */
 .process{padding-block:100px;background:var(--ink)}
 .process .intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:46px}
@@ -315,7 +321,7 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
     <div class="txt">
       <span class="mono">C'est moi</span>
       <h2>À propos de moi</h2>
-      <p>Je suis <strong>Merlin Dimana</strong>, fondateur de <strong>MdlSoft</strong> à Kinshasa. Je transforme les besoins des entreprises congolaises en outils numériques concrets : applications web, logiciels de gestion, pubs vidéo et produits digitaux.</p>
+      <p>Je suis <strong>Merlin Dimana</strong>, fondateur de <strong>MdlSoft</strong> à Kinshasa. Je transforme les besoins des entreprises congolaises en outils numériques concrets : applications web, logiciels de gestion et pubs vidéo.</p>
       <p>Mes solutions sont pensées pour le terrain : <strong>paiement Mobile Money</strong>, comptes en <strong>USD et en CDF</strong>, utilisation sur téléphone et suivi en temps réel.</p>
       <div class="mdl"><img src="mdlsoft-logo.jpg" alt="Logo MdlSoft" width="600" height="593"><span><b>MdlSoft</b>Solutions numériques · Kinshasa</span></div>
     </div>
@@ -325,12 +331,10 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
       <div class="skill"><span>Logiciels de gestion (ERP)</span><em>85 %</em><div class="bar"><i style="width:85%"></i></div></div>
       <div class="skill"><span>Maquettes UI / UX</span><em>80 %</em><div class="bar"><i style="width:80%"></i></div></div>
       <div class="skill"><span>Motion design &amp; pubs vidéo</span><em>75 %</em><div class="bar"><i style="width:75%"></i></div></div>
-      <div class="skill"><span>Produits numériques (ebooks)</span><em>80 %</em><div class="bar"><i style="width:80%"></i></div></div>
     </div>
     <div class="stats">
       <div><b>+4</b><span class="mono">Applications</span></div>
       <div><b>5</b><span class="mono">Vidéos</span></div>
-      <div><b>2</b><span class="mono">Livres publiés</span></div>
       <div><b>4</b><span class="mono">Moyens Mobile Money</span></div>
     </div>
   </div>
@@ -348,14 +352,13 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
   <div class="wrap">
     <div class="head">
       <div><span class="mono">Portfolio</span><h2 class="sec-title">Mes réalisations</h2></div>
-      <p>Des projets lancés et utilisés : logiciels, plateformes, pubs vidéo et livres.</p>
+      <p>Des projets lancés et utilisés : logiciels, plateformes et pubs vidéo.</p>
     </div>
     <div class="filters" role="group" aria-label="Filtrer les réalisations">
       <button id="f-all" data-f="all" aria-pressed="true">Tout</button>
       <button id="f-app" data-f="app" aria-pressed="false">Applications</button>
       <button id="f-ui" data-f="ui" aria-pressed="false">UI / UX</button>
       <button id="f-video" data-f="video" aria-pressed="false">Vidéo</button>
-      <button id="f-book" data-f="book" aria-pressed="false">Livres</button>
     </div>
 
     <div class="grid">
@@ -449,27 +452,20 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
         </div>
       </article>
 
-      <article class="card" data-cat="video">
-        <div class="visual media port">
-          <video id="v-mdl-pub" controls preload="none" playsinline poster="mdl-pub.jpg"><source src="mdl-pub.mp4" type="video/mp4"></video>
+      <article class="card wide" data-cat="video">
+        <div class="visual phones">
+          <div class="strip vert">
+            <figure><video id="v-mdl-pub" controls preload="none" playsinline poster="mdl-pub.jpg"><source src="mdl-pub.mp4" type="video/mp4"></video><figcaption><b>Pub MDLEvent360</b>30 s · motion design</figcaption></figure>
+            <figure><video id="v-mdl-pub-whatsapp" controls preload="none" playsinline poster="mdl-pub-whatsapp.jpg"><source src="mdl-pub-whatsapp.mp4" type="video/mp4"></video><figcaption><b>Invitations WhatsApp</b>25 s · réseaux sociaux</figcaption></figure>
+            <figure><video id="v-dream-print" controls preload="none" playsinline poster="dream-print.jpg"><source src="dream-print.mp4" type="video/mp4"></video><figcaption><b>Pub Dream Print</b>65 s · réseaux sociaux</figcaption></figure>
+            <figure><video id="v-ticketbymdl-acheteur" controls preload="none" playsinline poster="ticketbymdl-acheteur.jpg"><source src="ticketbymdl-acheteur.mp4" type="video/mp4"></video><figcaption><b>Acheter son billet</b>30 s · tutoriel</figcaption></figure>
+          </div>
         </div>
         <div class="body">
-          <span class="mono">Pub vidéo · MDLEvent360</span>
-          <h3>Pub MDLEvent360</h3>
-          <p>Publicité verticale de 30 secondes en motion design pour les futurs mariés : l'invitation sur WhatsApp, le plan de salle, l'écran d'accueil, les cartons avec QR code et le suivi des dépenses, réalisée avec les vrais écrans de l'application.</p>
-          <div class="tags"><span>30 s</span><span>9:16</span><span>Motion design</span></div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="video">
-        <div class="visual media port">
-          <video id="v-mdl-pub-whatsapp" controls preload="none" playsinline poster="mdl-pub-whatsapp.jpg"><source src="mdl-pub-whatsapp.mp4" type="video/mp4"></video>
-        </div>
-        <div class="body">
-          <span class="mono">Pub vidéo · MDLEvent360</span>
-          <h3>Invitations WhatsApp</h3>
-          <p>Vidéo verticale de 25 secondes qui montre l'invitation arriver sur WhatsApp : billet avec QR code et numéro de table, réponse de l'invité, puis le scan du QR code à l'entrée le jour J.</p>
-          <div class="tags"><span>25 s</span><span>9:16</span><span>Réseaux sociaux</span></div>
+          <span class="mono">Pubs vidéo · Format vertical 9:16</span>
+          <h3>Vidéos pour WhatsApp, TikTok et Reels</h3>
+          <p>Des vidéos pensées pour le téléphone et les statuts. Pub MDLEvent360 : l'invitation WhatsApp, le plan de salle et l'écran d'accueil, avec les vrais écrans de l'application. Invitations WhatsApp : l'invitation qui arrive, la réponse de l'invité, puis le scan du QR code le jour J. Pub Dream Print : bâches publicitaires, tickets imprimés et billets numériques. Acheter son billet : trouver l'événement, payer en francs congolais et recevoir son billet avec QR code.</p>
+          <div class="tags"><span>9:16</span><span>Motion design</span><span>WhatsApp · TikTok · Reels</span><span>Tutoriel</span></div>
         </div>
       </article>
 
@@ -486,18 +482,6 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
       </article>
 
       <article class="card" data-cat="video">
-        <div class="visual media port">
-          <video id="v-dream-print" controls preload="none" playsinline poster="dream-print.jpg"><source src="dream-print.mp4" type="video/mp4"></video>
-        </div>
-        <div class="body">
-          <span class="mono">Pub vidéo · Imprimerie</span>
-          <h3>Pub Dream Print</h3>
-          <p>Publicité verticale d'une minute pour Dream Print : impression de bâches publicitaires, tickets imprimés et billets numériques. Format pensé pour TikTok, Reels et Statuts WhatsApp.</p>
-          <div class="tags"><span>65 s</span><span>9:16</span><span>Réseaux sociaux</span></div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="video">
         <div class="visual media land">
           <video id="v-ticketbymdl-organisateur" controls preload="none" playsinline poster="ticketbymdl-organisateur.jpg"><source src="ticketbymdl-organisateur.mp4" type="video/mp4"></video>
         </div>
@@ -506,18 +490,6 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
           <h3>Devenez organisateur</h3>
           <p>Tutoriel de 48 secondes qui guide les organisateurs pas à pas : inscription, création de l'événement, configuration des billets, puis scan des QR codes le jour J.</p>
           <div class="tags"><span>48 s</span><span>16:9</span><span>Tutoriel</span></div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="video">
-        <div class="visual media port">
-          <video id="v-ticketbymdl-acheteur" controls preload="none" playsinline poster="ticketbymdl-acheteur.jpg"><source src="ticketbymdl-acheteur.mp4" type="video/mp4"></video>
-        </div>
-        <div class="body">
-          <span class="mono">Tutoriel vidéo · TicketbyMDL</span>
-          <h3>Acheter son billet</h3>
-          <p>Vidéo verticale de 30 secondes pour le public : trouver l'événement, choisir son billet, payer en francs congolais et recevoir son billet numérique avec QR code.</p>
-          <div class="tags"><span>30 s</span><span>9:16</span><span>Tutoriel</span></div>
         </div>
       </article>
 
@@ -534,30 +506,6 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
           <h3>Pub Cyber Café Djaffar</h3>
           <p>Publicité d'environ 80 secondes pour un cyber café de Kinshasa qui accompagne les candidatures à la DV Lottery.</p>
           <div class="tags"><span>~80 s</span><span>Motion design</span><span>Client local</span></div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="book">
-        <div class="visual">
-          <div class="book b1" aria-hidden="true"><small>MDLDIMANA</small><span class="paw">🦁</span><b>Le monde merveilleux des animaux</b></div>
-        </div>
-        <div class="body">
-          <span class="mono">Édition · Amazon KDP</span>
-          <h3>Le monde merveilleux des animaux</h3>
-          <p>Livre de coloriage de 20 dessins pour les enfants de 3 à 8 ans, en broché sur Amazon et en PDF.</p>
-          <div class="tags"><span>Amazon KDP</span><span>3–8 ans</span><span>20 dessins</span></div>
-        </div>
-      </article>
-
-      <article class="card" data-cat="book">
-        <div class="visual">
-          <div class="book b2" aria-hidden="true"><small>MDLDIMANA</small><b>30 recettes africaines saines</b><small>EBOOK</small></div>
-        </div>
-        <div class="body">
-          <span class="mono">Édition · Ebook</span>
-          <h3>30 recettes africaines saines</h3>
-          <p>Ebook de cuisine africaine équilibrée, vendu en produit numérique sur la boutique Chariow.</p>
-          <div class="tags"><span>Ebook</span><span>Chariow</span><span>Produit digital</span></div>
         </div>
       </article>
     </div>
