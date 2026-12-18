@@ -231,6 +231,25 @@ nav ul a.pill{color:#fff;padding:8px 16px;font-size:13px}
 .steps .t p{margin:4px 0 0;color:#fff;font-size:15px;max-width:44em;opacity:.92}
 @media (max-width:640px){.steps li{grid-template-columns:1fr;gap:6px;background:linear-gradient(180deg, var(--ink-2), var(--red-deep) 60%, var(--red))}}
 
+/* offres */
+.offers{padding-block:100px;background:var(--ink-2);border-top:1px solid var(--line)}
+.offers .intro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;margin-bottom:46px}
+.offers .intro p{color:var(--muted);margin:0;max-width:34em}
+.offer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.offer{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 28px 28px;background:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}
+.offer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--red-deep),var(--red),var(--orange))}
+.offer h3{font-size:clamp(26px,3vw,36px)}
+.offer p{margin:0;color:var(--muted)}
+.offer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;flex:1}
+.offer li{position:relative;padding-left:20px;font-size:15px}
+.offer li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:2px;background:var(--red)}
+.offer .pill{align-self:flex-start;margin-top:6px}
+.offer-note{margin:28px 0 0;text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.clients{margin-top:54px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.clients ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.clients li{font-family:var(--display);font-size:clamp(15px,1.6vw,19px);padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--ink)}
+@media (max-width:760px){.offer-grid{grid-template-columns:1fr}}
+
 /* contact */
 .contact{background:radial-gradient(70% 90% at 80% 100%, #ff3b14, var(--red) 40%, var(--red-deep) 80%);color:#fff}
 .contact .wrap{padding-block:90px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
@@ -256,7 +275,8 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
     <ul>
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#realisations">Réalisations</a></li>
-      <li><a href="#process">Process</a></li>
+      <li><a href="#offres">Offres</a>
+      <a href="#process">Process</a></li>
       <li><a class="pill" href="#contact">Collaborer avec moi</a></li>
     </ul>
   </div>
@@ -416,17 +436,16 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
       <article class="card wide" data-cat="app ui">
         <div class="visual phones">
           <div class="strip desk">
-            <figure><img src="dgtsite-dfc-pizza.webp" alt="DFC Restaurant : la pizza se garnit au fil du défilement" width="1100" height="508" loading="lazy"><figcaption>DFC Restaurant : la pizza se garnit au défilement</figcaption></figure>
-            <figure><img src="dgtsite-dfc-carte.webp" alt="DFC Restaurant : la carte par catégorie" width="1100" height="508" loading="lazy"><figcaption>La carte, reliée à l'ERP DGT</figcaption></figure>
-            <figure><img src="dgtsite-dfc.webp" alt="DFC Restaurant : accueil et choix du restaurant" width="1100" height="508" loading="lazy"><figcaption>Choix du restaurant et ouverture en direct</figcaption></figure>
-            <figure><img src="dgtsite-alu.webp" alt="Djaffar Alu : menuiserie aluminium" width="1100" height="508" loading="lazy"><figcaption>Djaffar Alu : menuiserie aluminium</figcaption></figure>
+            <figure><img src="dgtsite-dfc-pizza.webp" alt="MadiaEat : la pizza se garnit au fil du défilement" width="1100" height="508" loading="lazy"><figcaption>La pizza se garnit au défilement</figcaption></figure>
+            <figure><img src="dgtsite-dfc-carte.webp" alt="MadiaEat : la carte du restaurant par catégorie" width="1100" height="508" loading="lazy"><figcaption>La carte, reliée au logiciel de caisse</figcaption></figure>
+            <figure><img src="dgtsite-dfc.webp" alt="MadiaEat : choix du restaurant et ouverture en direct" width="1100" height="508" loading="lazy"><figcaption>Choix du restaurant et ouverture en direct</figcaption></figure>
           </div>
         </div>
         <div class="body">
-          <span class="mono">Site web · Groupe d'entreprises</span>
-          <h3>Site djaffargroup.com</h3>
-          <p>Site du groupe DGT, qui réunit DFC Restaurant, Djaffar Alu et Cyber Café Djaffar, en français et en anglais. Pour DFC Restaurant : une page sombre où la pizza se garnit couche par couche au fil du défilement, la carte tirée en direct de l'ERP DGT avec les plats disponibles dans chaque restaurant (Victoire, Masina, Bon marché) et l'état ouvert ou fermé. Pour Djaffar Alu : une vitrine de la menuiserie aluminium avec demande de devis sur WhatsApp. En cours de finalisation.</p>
-          <div class="tags"><span>Astro</span><span>Tailwind</span><span>Relié à l'ERP DGT</span><span>FR / EN</span><span>Animations au défilement</span></div>
+          <span class="mono">Plateforme web · Commande en ligne</span>
+          <h3>MadiaEat</h3>
+          <p>Place de marché de commande en ligne pour les restaurants de Kinshasa, en commençant par Pizza&amp;Grill. Le client choisit son restaurant, voit s'il est ouvert, commande et paie en ligne par Mobile Money ou à la livraison. La carte et les plats épuisés viennent en direct du logiciel de caisse du restaurant, et chaque commande arrive à sa caisse. Un espace restaurant permet aux autres restaurants de gérer leur menu et leurs commandes. Une page sombre où la pizza se garnit couche par couche au fil du défilement. En cours de développement.</p>
+          <div class="tags"><span>Django</span><span>Astro</span><span>Relié à l'ERP</span><span>Mobile Money</span><span>Animations au défilement</span></div>
         </div>
       </article>
 
@@ -541,6 +560,81 @@ footer .wrap{padding-block:26px;display:flex;justify-content:space-between;flex-
           <div class="tags"><span>Ebook</span><span>Chariow</span><span>Produit digital</span></div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="offers" id="offres">
+  <div class="wrap">
+    <div class="intro">
+      <span class="mono">MdlSoft · Ce que je propose</span>
+      <h2 class="sec-title">Mes offres</h2>
+      <p>Quatre façons de travailler ensemble. Chaque projet commence par un échange et une maquette que vous validez.</p>
+    </div>
+    <div class="offer-grid">
+      <article class="offer">
+        <span class="mono">Commerces · restaurants · pharmacies</span>
+        <h3>Logiciel de gestion</h3>
+        <p>Un seul outil pour suivre vos ventes, votre stock et votre argent, sur un ou plusieurs sites.</p>
+        <ul>
+          <li>Caisse et tickets, même sans internet</li>
+          <li>Stock, transferts et inventaires</li>
+          <li>Trésorerie, dépenses et versements</li>
+          <li>Personnel, présences et paie</li>
+          <li>Rapports par site, en USD et en CDF</li>
+        </ul>
+        <a class="pill" href="https://wa.me/243829018462?text=Bonjour%20Merlin%2C%20je%20voudrais%20un%20devis%20pour%20un%20logiciel%20de%20gestion." target="_blank" rel="noopener">Demander un devis</a>
+      </article>
+      <article class="offer">
+        <span class="mono">Entreprises · restaurants · boutiques</span>
+        <h3>Site vitrine</h3>
+        <p>Une présence en ligne claire qui donne envie de vous contacter, lisible sur téléphone.</p>
+        <ul>
+          <li>Présentation, services ou menu, photos</li>
+          <li>Bouton WhatsApp et formulaire de contact</li>
+          <li>Visible sur Google</li>
+          <li>Commande en ligne en option</li>
+        </ul>
+        <a class="pill" href="https://wa.me/243829018462?text=Bonjour%20Merlin%2C%20je%20voudrais%20un%20devis%20pour%20un%20site%20vitrine." target="_blank" rel="noopener">Demander un devis</a>
+      </article>
+      <article class="offer">
+        <span class="mono">Événements · services · métiers</span>
+        <h3>Application sur mesure</h3>
+        <p>Votre façon de travailler, transformée en application web utilisable au bureau comme sur téléphone.</p>
+        <ul>
+          <li>Gestion d'événements : invitations, scan QR, plan de salle</li>
+          <li>Billetterie, réservations, suivi de clients</li>
+          <li>Paiement Mobile Money selon le projet</li>
+          <li>Mise en ligne, formation et suivi</li>
+        </ul>
+        <a class="pill" href="https://wa.me/243829018462?text=Bonjour%20Merlin%2C%20je%20voudrais%20un%20devis%20pour%20une%20application%20sur%20mesure." target="_blank" rel="noopener">Demander un devis</a>
+      </article>
+      <article class="offer">
+        <span class="mono">Marques · lancements · réseaux sociaux</span>
+        <h3>Pub vidéo</h3>
+        <p>Des vidéos courtes et percutantes pour présenter votre activité et attirer des clients.</p>
+        <ul>
+          <li>Formats réseaux sociaux (vertical et horizontal)</li>
+          <li>Motion design et animation de logo</li>
+          <li>Voix off en français</li>
+          <li>À partir de vos photos et de vos textes</li>
+        </ul>
+        <a class="pill" href="https://wa.me/243829018462?text=Bonjour%20Merlin%2C%20je%20voudrais%20un%20devis%20pour%20une%20pub%20vid%C3%A9o." target="_blank" rel="noopener">Demander un devis</a>
+      </article>
+    </div>
+    <p class="offer-note">Tarifs sur devis, selon votre projet · Paiement en USD, en CDF ou par Mobile Money</p>
+    <div class="clients">
+      <span class="mono">Ils me font confiance</span>
+      <ul>
+        <li>Groupe DGT</li>
+        <li>DFC Restaurant</li>
+        <li>Pizza&amp;Grill</li>
+        <li>Djaffar Fret</li>
+        <li>Ets Caprice</li>
+        <li>Caprice Print</li>
+        <li>Cyber Café Djaffar</li>
+        <li>PM STORE</li>
+      </ul>
     </div>
   </div>
 </section>
